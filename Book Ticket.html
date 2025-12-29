@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Ticket | City Pride Dolby Grand Cinema</title>
+
+<style>
+    body{
+        margin:0;
+        font-family: Arial, sans-serif;
+        background:whitesmoke;
+        color:dimgray;
+    }
+
+    header{
+        background:deepskyblue;
+        color:white;
+        text-align:center;
+        padding:25px;
+    }
+
+    nav{
+        background:navy;
+        display:flex;
+        justify-content:center;
+        flex-wrap:wrap;
+    }
+
+    nav a{
+        color:white;
+        text-decoration:none;
+        padding:15px 20px;
+        font-weight:bold;
+    }
+
+    nav a:hover{
+        background:gold;
+        color:black;
+    }
+
+    section{
+        max-width:1000px;
+        margin:auto;
+        padding:40px 20px;
+    }
+
+    h2{
+        color:deepskyblue;
+        margin-bottom:15px;
+        text-align:center;
+    }
+
+    .card{
+        background:white;
+        padding:25px;
+        margin-bottom:25px;
+        border-radius:10px;
+        box-shadow:0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .movies{
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+        gap:20px;
+    }
+
+    .movie{
+        background:aliceblue;
+        padding:15px;
+        border-radius:10px;
+        display:flex;
+        align-items:center;
+        font-size:16px;
+        cursor:pointer;
+    }
+
+    .movie input{
+        margin-right:10px;
+        width:18px;
+        height:18px;
+        accent-color:deepskyblue;
+    }
+
+    .payment-option{
+        display:flex;
+        align-items:center;
+        margin:10px 0;
+        font-size:16px;
+    }
+
+    .payment-option input{
+        margin-right:10px;
+        width:18px;
+        height:18px;
+        accent-color:deepskyblue;
+    }
+
+    button{
+        padding:12px 25px;
+        background:deepskyblue;
+        color:white;
+        border:none;
+        border-radius:5px;
+        cursor:pointer;
+        transition:0.3s;
+        display:block;
+        margin:20px auto 0;
+    }
+
+    button:hover{
+        background:midnightblue;
+        transform:scale(1.1);
+    }
+
+    footer{
+        background:navy;
+        color:white;
+        text-align:center;
+        padding:15px;
+    }
+</style>
+
+<script>
+function bookTicket(){
+    let movie = document.querySelector('input[name="movie"]:checked');
+    let payment = document.querySelector('input[name="payment"]:checked');
+
+    if(!movie){
+        alert("Please select a movie");
+    }
+    else if(!payment){
+        alert("Please select a payment method");
+    }
+    else{
+        alert(
+            "Movie: " + movie.value +
+            "\nPayment: " + payment.value +
+            "\nTicket Booked Successfully!"
+        );
+    }
+}
+</script>
+
+</head>
+<body>
+
+<header>
+    <h1>🎟 Book Movie Ticket</h1>
+    <p>Easy Booking | Secure Payment</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="About.html">About</a>
+    <a href="Book Ticket.html">Book Ticket</a>
+    <a href="Payment.html">Payment</a>
+    <a href="feedback.html">Feedback</a>
+    <a href="Contact.html">Contact</a>
+</nav>
+
+<section>
+
+    <div class="card">
+        <h2>About Ticket Booking</h2>
+        <p>
+            Grand Cinema Theater provides a simple and fast ticket booking system.
+            Users can select their favorite movie and payment method easily.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>Select Movie</h2>
+        <div class="movies">
+
+            <label class="movie">
+                <input type="radio" name="movie" value="Avengers: Endgame">
+                Avengers: Endgame
+            </label>
+
+            <label class="movie">
+                <input type="radio" name="movie" value="Jawan">
+                Jawan
+            </label>
+
+            <label class="movie">
+                <input type="radio" name="movie" value="Inception">
+                Inception
+            </label>
+
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Select Payment Method</h2>
+
+        <div class="payment-option">
+            <input type="radio" name="payment" value="UPI">
+            <label>UPI</label>
+        </div>
+
+        <div class="payment-option">
+            <input type="radio" name="payment" value="Google Pay">
+            <label>Google Pay</label>
+        </div>
+
+        <div class="payment-option">
+            <input type="radio" name="payment" value="PhonePe">
+            <label>PhonePe</label>
+        </div>
+
+        <div class="payment-option">
+            <input type="radio" name="payment" value="Credit / Debit Card">
+            <label>Credit / Debit Card</label>
+        </div>
+
+        <button onclick="bookTicket()">Book Ticket</button>
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2025 Grand Cinema Theater | Online Booking System</p>
+</footer>
+
+</body>
+</html>
